@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="0" data-mode="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevQuiz · Pruebas de Desarrollo Web</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>&lt;DevQuiz/&gt;</h1>
+  <div class="controls">
+    <select id="theme" title="Tema"></select>
+    <button id="mode" title="Modo noche">🌙</button>
+    <button id="music" title="Música lofi">🎧 Lofi</button>
+    <input id="vol" type="range" min="0" max="1" step="0.05" value="0.4" title="Volumen">
+  </div>
+</header>
+<main>
+  <section id="menu" class="card">
+    <h2>Configura tu prueba</h2>
+    <label>Modo
+      <select id="kind">
+        <option value="section">Por sección</option>
+        <option value="random">Aleatoria (todas las secciones)</option>
+      </select>
+    </label>
+    <label id="secWrap">Sección <select id="section"></select></label>
+    <label>Número de preguntas <select id="count"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></label>
+    <button id="start" class="primary">Empezar ▶</button>
+  </section>
+  <section id="quiz" class="card hidden">
+    <div class="bar"><span id="prog"></span><span id="tag"></span></div>
+    <h3 id="q"></h3>
+    <div id="opts"></div>
+    <button id="next" class="primary hidden">Siguiente →</button>
+  </section>
+  <section id="result" class="card hidden">
+    <h2 id="score"></h2>
+    <div id="review"></div>
+    <button id="again" class="primary">Volver al menú</button>
+  </section>
+</main>
+<footer>Música lofi generada en tu navegador (Web Audio): sin copyright. 🎹</footer>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
